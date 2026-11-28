@@ -1,4 +1,26 @@
 [
+    {
+    "version": "1.3.1",
+    "date": "2026-11-29",
+    "changes": [
+      {
+        "type": "new",
+        "text": "Consultation de vos devoirs, notes, cours et messages même sans Internet"
+      },
+      {
+        "type": "new",
+        "text": "Nouvel indicateur pour savoir si l'app se synchronise ou est hors connexion"
+      },
+      {
+        "type": "new",
+        "text": "Glissez vers le bas pour actualiser vos données sur tous les écrans"
+      },
+      {
+        "type": "fix",
+        "text": "Correction des devoirs personnalisés dépassés et du texte coupé dans la barre du bas"
+      }
+    ]
+  },
   {
     "version": "1.3.0",
     "date": "2026-11-08",
