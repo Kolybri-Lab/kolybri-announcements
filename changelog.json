@@ -1,7 +1,7 @@
 [
-    {
+  {
     "version": "1.3.1",
-    "date": "2026-11-29",
+    "date": "2026-12-02",
     "changes": [
       {
         "type": "new",
@@ -18,6 +18,18 @@
       {
         "type": "fix",
         "text": "Correction des devoirs personnalisés dépassés et du texte coupé dans la barre du bas"
+      },
+      {
+        "type": "new",
+        "text": "Lien du serveur Discord opérationel"
+      },
+      {
+        "type": "new",
+        "text": "Nouvelle organisation des paramètres"
+      },
+      {
+        "type": "fix",
+        "text": "Bug d'envoi du formulaire de feedbacks"
       }
     ]
   },
