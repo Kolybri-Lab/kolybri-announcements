@@ -30,6 +30,10 @@
       {
         "type": "fix",
         "text": "Bug d'envoi du formulaire de feedbacks"
+      },
+      {
+        "type": "fix",
+        "text": "Les '&' dans le mot de passe et nom d'utilisateur n'affiche plus l'erreur 'Mot de passe invalide'"
       }
     ]
   },
