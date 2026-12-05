@@ -1,0 +1,48 @@
+name: Annonces Discord
+
+on:
+  push:
+    paths:
+      - announcements.json
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Envoyer les nouvelles annonces
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          git show HEAD~1:announcements.json > old.json 2>/dev/null || echo "[]" > old.json
+
+          # Nouvelle annonce = active maintenant, pas active avant (nouvelle ou réactivée)
+          jq -c --slurpfile old old.json '
+            ($old[0] | map(select(.disabled != true) | .id)) as $oldIds
+            | .[]
+            | select(.disabled != true)
+            | select(.id as $i | $oldIds | index($i) | not)
+          ' announcements.json > new.jsonl
+
+          while read -r ann; do
+            payload=$(echo "$ann" | jq '{
+              username: "Kolybri",
+              embeds: [{
+                title: ("📢 " + .title),
+                description: .message,
+                color: (if .priority == 1 then 15844367 else 5793266 end),
+                fields: (
+                  if .link then
+                    [{ name: "🔗 Lien", value: ("[" + .link.label + "](" + .link.url + ")") }]
+                  else [] end
+                ),
+                footer: { text: "Kolybri • Nouvelle annonce" },
+                timestamp: (now | todate)
+              }]
+            }')
+            curl -s -H "Content-Type: application/json" -d "$payload" "$WEBHOOK"
+            sleep 1
+          done < new.jsonl
