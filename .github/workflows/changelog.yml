@@ -1,0 +1,54 @@
+name: Changelog Discord
+
+on:
+  push:
+    paths:
+      - changelog.json
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Envoyer les nouvelles versions
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_CHANGELOG_WEBHOOK_URL }}
+        run: |
+          git show HEAD~1:changelog.json > old.json 2>/dev/null || echo "[]" > old.json
+
+          # Nouvelles versions, de la plus ancienne à la plus récente
+          jq -c --slurpfile old old.json '
+            ($old[0] | map(.version)) as $oldV
+            | [.[] | select(.version as $v | $oldV | index($v) | not)]
+            | reverse
+            | .[]
+          ' changelog.json > new.jsonl
+
+          while read -r rel; do
+            payload=$(echo "$rel" | jq '
+              def section($t; $name):
+                [.changes[] | select(.type == $t) | "• " + .text] as $l
+                | if ($l | length) > 0
+                  then [{ name: $name, value: ($l | join("\n")), inline: false }]
+                  else [] end;
+
+              {
+                username: "Kolybri",
+                embeds: [{
+                  title: ("🚀 Kolybri v" + .version + (if .title then " — " + .title else "" end)),
+                  color: 5763719,
+                  fields: (
+                    section("new"; "✨ Nouveautés")
+                    + section("improved"; "⚡ Améliorations")
+                    + section("fix"; "🔧 Corrections")
+                  ),
+                  footer: { text: "Changelog" },
+                  timestamp: (.date + "T12:00:00Z")
+                }]
+              }')
+            curl -s -H "Content-Type: application/json" -d "$payload" "$WEBHOOK"
+            sleep 1
+          done < new.jsonl
