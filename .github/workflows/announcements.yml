@@ -15,7 +15,7 @@ jobs:
 
       - name: Envoyer les nouvelles annonces
         env:
-          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          WEBHOOK: ${{ secrets.DISCORD_ANNOUNCEMENTS_WEBHOOK_URL }}
         run: |
           git show HEAD~1:announcements.json > old.json 2>/dev/null || echo "[]" > old.json
 
