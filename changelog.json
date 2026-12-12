@@ -1,5 +1,24 @@
 [
   {
+  "version": "1.4.0",
+  "date": "2026-12-13",
+  "title": "Arrivée des notifications",
+  "changes": [
+    {
+      "type": "new",
+      "text": "Notifications pour vos nouvelles notes, messages non lus et changements d'emploi du temps"
+    },
+    {
+      "type": "new",
+      "text": "Réglage de la fréquence et des catégories dans Paramètres › Notifications"
+    },
+    {
+      "type": "fix",
+      "text": "Correction de l'ombre des menus déroulants"
+    }
+  ]
+  },
+  {
     "version": "1.3.1",
     "date": "2026-12-02",
     "changes": [
