@@ -1,5 +1,28 @@
 [
     {
+    "version": "1.5.0",
+    "date": "2026-12-30",
+    "title": "Refonte générale",
+    "changes": [
+        {
+        "type": "new",
+        "text": "Option pour afficher ou masquer la photo de profil"
+      },
+      {
+        "type": "improved",
+        "text": "Design unifié dans toute l'app"
+      },
+      {
+        "type": "improved",
+        "text": "Refonte complète des pages des devoirs et des notes"
+      },
+      {
+        "type": "fix",
+        "text": "Corrections de bugs et des liens Discord/GitHub"
+      }
+    ]
+    },
+    {
     "version": "1.4.1",
     "date": "2026-12-21",
     "changes": [
